@@ -210,7 +210,6 @@ async function saveMonth() {
         const billDetails = calcBill(total, month);
         let bill = billDetails.totalBill;
 
-        
 let data = {
     month: month,
     kWh: total,
@@ -707,7 +706,6 @@ async function forecastNextYear() {
 
         
 // 6. วิเคราะห์การใช้ไฟฟ้าตามฤดูกาลและอัตรา Ft ปี 2026
-
 function getSeason(month) {
 
     // ฤดูร้อน: มกราคม - เมษายน
@@ -803,8 +801,7 @@ const seasonHTML = seasonGroups.map(season => {
 
         
         // 7. วิเคราะห์และสร้างสถานการณ์จำลองปีถัดไปด้วย Q1 และ Q3
-
-        // คำนวณ kWh เฉลี่ยต่อวันของแต่ละเดือน
+    // คำนวณ kWh เฉลี่ยต่อวันของแต่ละเดือน
         const dailyUsage = monthlyAnalysis.map(item => {
             const daysInMonth = new Date(
                 baseYear,
@@ -934,7 +931,6 @@ const seasonHTML = seasonGroups.map(season => {
         // แสดงสถานะความพร้อมของข้อมูลค่าไฟ
        
 function getScenarioBillHTML(result) {
-
     if (result.complete) {
         return `
             <p>
@@ -975,7 +971,6 @@ function getScenarioBillHTML(result) {
                 <h4>📘 ข้อมูลจริงปี ${baseYear}</h4>
 
                 <div class="forecast-grid">
-
                     <div class="forecast-card">
                         <h4>ข้อมูลการใช้ไฟฟ้าจริง</h4>
                         <p>⚡ ค่าเฉลี่ย ${formatNumber(avgKWh)} kWh/เดือน</p>
