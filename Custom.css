@@ -1,0 +1,440 @@
+html,
+body {
+  height: 100%;
+}
+
+/* กล่องเข้าสู่ระบบ */
+.form-signin {
+    width: 100%;
+    max-width: 480px;
+    padding: 40px 35px;
+
+    margin: auto;
+
+    background: #FFFFFF;
+    border: 1px solid #DCE8F3;
+    border-radius: 14px;
+
+    box-shadow: 0 6px 20px rgba(20, 65, 105, 0.10);
+    box-sizing: border-box;
+}
+
+/* หัวข้อเข้าสู่ระบบ */
+.form-signin h1 {
+    font-size: 28px;
+    text-align: center;
+    color: #064B89;
+    margin-bottom: 30px;
+}
+
+/* ช่องกรอกข้อมูล */
+.form-signin .form-control {
+    min-height: 55px;
+    font-size: 15px;
+}
+
+/* ปุ่มเข้าสู่ระบบ */
+.form-signin button {
+    min-height: 48px;
+    font-size: 16px;
+}
+
+/* รองรับโทรศัพท์มือถือ */
+@media (max-width: 576px) {
+    .form-signin {
+        max-width: 95%;
+        padding: 30px 22px;
+    }
+}
+
+.form-signin .form-floating:focus-within {
+  z-index: 2;
+}
+
+/* กล่องตาราง */
+#deviceTableContainer {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+}
+
+/* ฟอร์มด้านบนให้ลอยติด (Sticky Form) */
+.sticky-form {
+    position: sticky;
+    top: 20px;
+    z-index: 10;
+    background: #FFFFFF;
+    border: 1px solid #DCE8F3;
+    box-shadow: 0 4px 12px rgba(20, 65, 105, 0.07);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* กรอบรายการอุปกรณ์ ให้เลื่อนในกรอบ ไม่ดันหน้าจอ */
+#deviceTableContainer {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+}
+
+/* กล่องกราฟไม่ให้ดันฟอร์ม */
+.chart-container {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+#backToTop {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+
+    /* ปรับขนาดกล่องให้พอดีกับข้อความ */
+    padding: 6px 10px; 
+    font-size: 14px;
+
+    background: rgba(0, 0, 0, 0.6); /* พื้นหลังโปร่งนิดๆ */
+    color: white;
+    border: none;
+    border-radius: 6px;
+
+    cursor: pointer;
+    display: none; /* ซ่อนก่อนเลื่อนลง */
+
+    z-index: 9999;
+    backdrop-filter: blur(3px); /* ทำให้ดูเนียนขึ้น */
+}
+
+#backToTop:hover {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+
+/* ===== ปรับแถบบนให้บาลานซ์ และชิดขวา ===== */
+.topnav {
+    width: 100%;
+    box-sizing: border-box;
+
+    background-color: #dbdde0;
+    color: white;
+
+    padding: 10px 60px 10px 20px;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    font-size: 16px;
+}
+
+/* กล่องรวม email + ปุ่ม */
+.user-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* ปุ่มออกจากระบบ */
+.logout-btn {
+    background: #dc3545;
+    color: rgb(209, 204, 204);
+
+    border: none;
+    padding: 6px 14px;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+    font-size: 14px;
+
+    transition: 0.2s;
+}
+.logout-btn:hover {
+    background: #b92c3b;
+}
+
+.forecast-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    max-width: 900px;
+}
+
+.forecast-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.forecast-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.forecast-card h4 {
+    margin-bottom: 8px;
+}
+
+.muted {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* ===== ธีมหน้า Login ===== */
+.form-signin {
+    max-width: 380px;
+    padding: 2rem;
+    background: #FFFFFF;
+    border: 1px solid #DCE8F3;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(20, 65, 105, 0.08);
+}
+
+.form-signin h1,
+.form-signin h2 {
+    color: #064B89;
+}
+
+.form-signin .form-control:focus {
+    border-color: #0878D1;
+    box-shadow: 0 0 0 0.2rem rgba(8, 120, 209, 0.15);
+}
+
+.form-signin button {
+    background: #0878D1;
+    border-color: #0878D1;
+}
+
+.form-signin button:hover {
+    background: #064B89;
+    border-color: #064B89;
+}
+
+
+/* =================================
+   Login Page - Professional Layout
+================================= */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #F4F8FC;
+}
+
+/* แก้ระยะห่าง Container เฉพาะหน้า Login */
+.login-page .container {
+    padding-top: 0 !important;
+}
+
+/* Header */
+.login-header {
+    flex-shrink: 0;
+}
+
+.login-header a {
+    color: #064B89;
+}
+
+/* พื้นที่จัดตำแหน่งกล่อง Login */
+.login-main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 40px 15px;
+}
+
+/* กล่อง Login */
+.login-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 40px 38px;
+    margin: 0;
+
+    background: #FFFFFF;
+    border: 1px solid #DCE8F3;
+    border-radius: 14px;
+
+    box-shadow: 0 5px 20px rgba(20, 65, 105, 0.08);
+}
+
+/* หัวข้อ Login */
+.login-card h1 {
+    color: #064B89;
+}
+
+/* ช่องกรอกข้อมูล */
+.login-card .form-control {
+    font-size: 16px;
+}
+
+/* ปุ่มเข้าสู่ระบบ */
+.login-card button[type="submit"] {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Footer */
+.login-footer {
+    flex-shrink: 0;
+}
+
+/* โทรศัพท์มือถือ */
+@media (max-width: 576px) {
+    .login-card {
+        padding: 30px 22px;
+    }
+
+    .login-header a {
+        font-size: 18px !important;
+    }
+}
+
+/* ===== ปรับขนาดกล่อง Login ===== */
+main.form-signin {
+    width: calc(100% - 32px) !important;
+    max-width: 480px !important;
+    padding: 40px !important;
+    margin: auto !important;
+    box-sizing: border-box;
+
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.10);
+}
+
+/* เพิ่มขนาดหัวข้อ */
+.form-signin h1 {
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 30px !important;
+}
+
+/* เพิ่มความสูงช่องกรอกข้อมูล */
+.form-signin .form-control {
+    min-height: 60px;
+    font-size: 16px;
+}
+
+/* เพิ่มขนาดปุ่มเข้าสู่ระบบ */
+.form-signin button {
+    min-height: 50px;
+    font-size: 17px;
+}
+
+
+/* =================================
+   Register Page - Layout
+================================= */
+
+.register-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #F4F8FC;
+}
+
+/* ป้องกัน Container เดิมรบกวนหน้า Register */
+.register-page .container {
+    padding-top: 0 !important;
+}
+
+/* Header */
+.register-header {
+    flex-shrink: 0;
+}
+
+.register-header a {
+    color: #064B89;
+}
+
+/* พื้นที่จัดตำแหน่งกล่องสมัครสมาชิก */
+.register-main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 40px 15px;
+    box-sizing: border-box;
+}
+
+/* กล่องสมัครสมาชิก */
+.register-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 42px 40px;
+
+    background: #FFFFFF;
+    border: 1px solid #DCE8F3;
+    border-radius: 14px;
+
+    box-shadow: 0 5px 20px rgba(20, 65, 105, 0.08);
+    box-sizing: border-box;
+}
+
+/* หัวข้อ */
+.register-title {
+    font-size: 28px;
+    font-weight: 600;
+    text-align: center;
+    color: #064B89;
+    margin-bottom: 30px;
+}
+
+/* ช่องกรอกข้อมูล */
+.register-card .form-control {
+    min-height: 58px;
+    font-size: 16px;
+}
+
+.register-card .form-control:focus {
+    border-color: #0878D1;
+    box-shadow: 0 0 0 0.2rem rgba(8, 120, 209, 0.15);
+}
+
+/* ปุ่มสมัครสมาชิก */
+.register-button {
+    min-height: 50px;
+    font-size: 17px;
+    font-weight: 600;
+    background: #0878D1;
+    border-color: #0878D1;
+}
+
+.register-button:hover {
+    background: #064B89;
+    border-color: #064B89;
+}
+
+/* ข้อความเข้าสู่ระบบ */
+.register-text {
+    margin-top: 25px;
+    margin-bottom: 0;
+    text-align: center;
+    color: #666;
+}
+
+/* Footer */
+.register-footer {
+    flex-shrink: 0;
+    width: 100%;
+}
+
+/* รองรับโทรศัพท์มือถือ */
+@media (max-width: 576px) {
+    .register-card {
+        max-width: 95%;
+        padding: 30px 22px;
+    }
+
+    .register-title {
+        font-size: 24px;
+    }
+}

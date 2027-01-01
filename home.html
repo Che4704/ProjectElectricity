@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>โปรแกรมคำนวณค่าไฟฟ้า</title>
+
+<!-- ลิงก์ CSS -->
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="Custom.css">
+
+<style>
+/* ปุ่มกลับขึ้นบน (เวอร์ชันปรับปรุงแล้ว) */
+#backToTop {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+
+    padding: 6px 12px;
+    border-radius: 6px;
+
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+
+    display: none;
+    z-index: 9999;
+    width: auto;
+    height: auto;
+}
+#backToTop:hover {
+    background: rgba(0, 0, 0, 0.85);
+}
+</style>
+
+</head>
+
+<body onload="checkLogin()">
+
+<nav class="topnav">
+    <div class="user-box">
+        <span>ผู้ใช้: <b id="showUser"></b></span>
+        <button onclick="logout()" class="logout-btn">ออกจากระบบ</button>
+    </div>
+</nav>
+
+
+<script>
+
+
+/* ฟังก์ชันกลับขึ้นด้านบน */
+function scrollToTop() {
+    const topnavHeight = document.querySelector(".topnav")?.offsetHeight || 80;
+    window.scrollTo({
+        top: -topnavHeight,
+        behavior: 'smooth'
+    });
+}
+
+/* แสดง/ซ่อนปุ่มกลับขึ้นด้านบน (⭐ FIX ตรงนี้) */
+window.addEventListener("scroll", () => {
+    const btn = document.getElementById("backToTop");
+    if (!btn) return;   // ⭐ บรรทัดสำคัญ
+
+    if (window.scrollY > 200) btn.style.display = "block";
+    else btn.style.display = "none";
+});
+</script>
+
+
+<div class="container">
+
+    <h2>กรอกข้อมูลการใช้งาน</h2>
+
+    <label>เดือน:</label>
+    <input id="monthSelect" type="month" onchange="loadDevicesByMonth()">
+
+    <label>ชื่ออุปกรณ์</label>
+    <input type="text" id="deviceName">
+
+    <label>กำลังไฟฟ้า (วัตต์)</label>
+    <input type="number" id="watt">
+
+    <label>ชั่วโมงใช้งาน/วัน</label>
+    <input type="number" id="hour">
+
+    <label>จำนวนวันในเดือนนี้</label>
+    <input type="number" id="day">
+
+    <button onclick="addDevice()">คำนวณการใช้ไฟฟ้า</button>
+
+    <h3>รายการอุปกรณ์</h3>
+    <table id="deviceTable" border="1"></table>
+
+    <br>
+    <button onclick="saveMonth()" class="btn btn-success">💾 บันทึกเดือนนี้</button>
+    <button onclick="exportCSV()" class="btn btn-primary">⬇ ExportCSV</button>
+    <button onclick="clearHistory()" class="btn btn-danger">🗑 ล้างข้อมูลย้อนหลัง</button>
+
+    <hr>
+
+    <h3>รายงานย้อนหลัง</h3>
+    <canvas id="myChart" style="max-height:350px; width:100%"></canvas>
+
+    <div class="d-flex gap-2 my-3">
+        
+        </select>
+
+        <button onclick="forecastNextYear()" class="btn btn-warning">
+            🔮 คาดการณ์ปีหน้า
+        </button>
+    </div>
+
+    <div id="forecastBox"></div>
+
+</div>
+
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Firebase SDK (Compat) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<!-- Firebase Configuration -->
+<script src="firebase.js"></script>
+
+<!-- Application -->
+<script src="app.js"></script>
+<script src="auth.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+
+/* =========================================
+   ระบบวิเคราะห์และคำนวณการใช้ไฟฟ้า
+   Modern Electricity - Professional Theme
+========================================= */
+
+/* พื้นฐานเว็บไซต์ */
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Poppins', sans-serif;
+    background: #EAF4FF;
+    color: #26384A;
+}
+
+/* ส่วนหลักของหน้าเว็บ */
+.container.hero {
+    width: 94%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 75px 20px 55px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* หัวข้อระบบ */
+.hero h1 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #064B89;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+/* คำอธิบายระบบ */
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    margin-top: 10px;
+    color: #52677B;
+}
+
+/* ปุ่มหลัก */
+.btn-main {
+    display: inline-block;
+    min-width: 125px;
+    padding: 12px 25px;
+    margin: 15px 8px;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* ปุ่มเข้าสู่ระบบ */
+.btn-login {
+    background: #0878D1;
+    color: white;
+}
+
+.btn-login:hover {
+    background: #064B89;
+    transform: translateY(-2px);
+}
+
+/* ปุ่มสมัครสมาชิก */
+.btn-register {
+    background: #FFFFFF;
+    color: #0878D1;
+    border: 1px solid #0878D1;
+}
+
+.btn-register:hover {
+    background: #DCEEFF;
+    transform: translateY(-2px);
+}
+
+/* ส่วนความสามารถของระบบ */
+.features {
+    display: grid;
+    width: 100%;
+    max-width: 1400px;
+    box-sizing: border-box;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    margin: 55px auto 0;
+}
+
+/* การ์ดแต่ละรายการ */
+.feature-card {
+    background: #FFFFFF;
+    padding: 28px 20px;
+    border-radius: 12px;
+    border: 1px solid #DCE8F3;
+    border-top: 4px solid #0878D1;
+    box-shadow: 0 4px 12px rgba(20, 65, 105, 0.07);
+    text-align: center;
+    transition: 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(20, 65, 105, 0.12);
+}
+
+/* หัวข้อในการ์ด */
+.feature-card h3 {
+    font-size: 18px;
+    color: #064B89;
+    margin: 0 0 12px;
+}
+
+/* คำอธิบายในการ์ด */
+.feature-card p {
+    font-size: 14px;
+    color: #627589;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Footer */
+footer {
+    margin-top: auto;
+    padding: 20px;
+    background: #FFFFFF;
+    border-top: 1px solid #DCE8F3;
+    text-align: center;
+    color: #52677B;
+    font-size: 13px;
+}
+
+/* รองรับแท็บเล็ต */
+@media (max-width: 900px) {
+    .features {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* รองรับโทรศัพท์มือถือ */
+@media (max-width: 576px) {
+    .container.hero {
+        padding: 45px 15px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .feature-card {
+        padding: 22px 15px;
+    }
+
+    .btn-main {
+        min-width: 115px;
+        padding: 11px 18px;
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>เว็บคำนวณการใช้ไฟฟ้า</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head> 
+<body>
+  <div class="container">
+    <h2>⚡ เว็บคำนวณการใช้ไฟฟ้า (แยกตามอุปกรณ์)</h2>
+
+    <!-- กรอกข้อมูล -->
+    <label>เดือน:</label>
+    <input type="text" id="monthName" placeholder="เช่น มกราคม">
+
+    <label>อัตราค่าไฟ (บาท/หน่วย):</label>
+    <input type="number" id="rate" value="4.72">
+
+    <h3> เพิ่มอุปกรณ์สำหรับเดือนนี้</h3>
+    <input type="text" id="deviceName" placeholder="ชื่ออุปกรณ์">
+    <input type="number" id="watt" placeholder="กำลังไฟฟ้า (วัตต์)">
+    <input type="number" id="hour" placeholder="ชั่วโมงใช้งาน/วัน">
+    <input type="number" id="day" placeholder="จำนวนวันในเดือนนี้">
+    <button onclick="addDevice()">เพิ่มอุปกรณ์</button>
+<table id="deviceTable"></table>
+
+
+    <!-- ตารางอุปกรณ์ -->
+    <table id="deviceTable">
+      <thead>
+        <tr>  
+          <th>อุปกรณ์</th>
+          <th>วัตต์</th>
+          <th>ชม./วัน</th>
+          <th>วัน</th>
+          <th>หน่วยไฟ (kWh)</th>
+          <th>ค่าไฟ (บาท)</th>
+          <th>ลบ</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div id="summary"></div>
+
+    <button onclick="saveMonth()">บันทึกเดือนนี้</button>
+    <button onclick="clearDevices()">ล้างอุปกรณ์เดือนนี้</button>
+  </div>
+
+  <!-- ข้อมูลย้อนหลัง -->
+  <div class="container">
+    <h3>📊 ข้อมูลย้อนหลังและเปรียบเทียบ</h3>
+    <table id="historyTable">
+      <thead>
+        <tr>
+          <th>เดือน</th>
+          <th>อัตราค่าไฟ (บาท/หน่วย)</th>
+          <th>รวม kWh</th>
+          <th>รวมค่าไฟ (บาท)</th>
+          <th>รายละเอียด</th>
+          <th>ลบ</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <!-- กราฟ -->
+    <canvas id="historyChart"></canvas>
+    <div style="display: flex; justify-content: center; margin-top: 20px;">
+  <button onclick="exportToCSV()" 
+          style="padding: 10px 20px; font-size: 16px; background-color: #0078d7; color: #fff; border: none; border-radius: 8px; cursor: pointer;">
+    Export CSV
+  </button>
+</div>
+
+  </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Firebase compat -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+    
+    <!-- App scripts -->
+    <script src="firebase.js"></script>
+    <script src="app.js"></script> <!-- calcBill อยู่ในไฟล์นี้ -->
+
+</body>
+</html>
